@@ -1,0 +1,505 @@
+:root {
+  --color-font1: #000;
+  --color-font2: #fff;
+  --color-background1: #33292a;
+  --color-background2: #644b4f;
+  --color-background3: #333333;
+  --color-background4: #f2f2f2;
+  --color-link: #efa69d;
+  --color-hover: #e9877b;
+  --color-light: rgba(255, 255, 255, 0.1);
+  --color-dark: rgba(0, 0, 0, 0.9);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  color: var(--color-font1);
+  font-size: 16px;
+}
+
+img,
+svg {
+  width: 100%;
+}
+
+.content-container {
+  margin: 0 auto;
+  width: 90%;
+  max-width: 800px;
+}
+
+@media (min-width: 768px) {
+  .content-container {
+    width: 80%;
+  }
+}
+
+@media (min-width: 992px) {
+  .content-container {
+    width: 70%;
+  }
+}
+
+/* NAVIGATION */
+.navigation {
+  background-color: var(--color-background1);
+  color: var(--color-font2);
+  font-size: 1.2rem;
+}
+
+.nav-wrapper {
+  overflow: visible;
+  position: relative;
+}
+
+.navigation-list.show {
+  max-height: 500px;
+  opacity: 1;
+}
+
+.navigation-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  max-height: 0;
+  background-color: var(--color-background1);
+  list-style: none;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 10px var(--color-dark);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.navigation-item {
+  border-bottom: 1px solid var(--color-light);
+}
+
+.navigation-item a {
+  text-decoration: none;
+  color: var(--color-font2);
+  display: block;
+  padding: 14px 20px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.navigation-icon {
+  height: 40px;
+  width: 100%;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  transition: transform 0.2s ease;
+}
+
+.navigation-icon span:hover,
+.navigation-item a:hover {
+  color: var(--color-hover);
+  background-color: var(--color-light);
+  cursor: pointer;
+}
+
+@media (min-width: 992px) {
+  .navigation-list {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    z-index: auto;
+    height: 40px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch;
+    overflow: visible;
+    max-height: none;
+    border-radius: 0;
+    backdrop-filter: none;
+    box-shadow: none;
+    opacity: 1;
+  }
+
+  .navigation-item {
+    height: 100%;
+    display: flex;
+    flex: 1 1 auto;
+    border: none;
+  }
+
+  .navigation-item a {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .navigation-icon {
+    display: none;
+  }
+}
+
+/* HERO */
+.hero {
+  background-image: url("images/scott-goodwill-y8Ngwq34_Ak-unsplash.jpg");
+  height: calc(100vh - 40px);
+  color: var(--color-font2);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.hero-wrapper {
+  height: 100%;
+  position: relative;
+}
+
+.hero-text {
+  text-align: right;
+  position: absolute;
+  bottom: 20px;
+  right: 0;
+
+  opacity: 0;
+  animation: fadeInUp 1.2s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ABOUT US */
+.about-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 50px 0;
+}
+
+.about-text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex-basis: 300px;
+  flex-grow: 1;
+}
+
+.about-image {
+  background-image: url("images/anneliese-phillips-uv4-vl3liKM-unsplash.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-radius: 5px;
+  height: 300px;
+  flex-basis: 300px;
+  flex-grow: 1;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .about-wrapper {
+    flex-direction: row;
+  }
+
+  .about-image {
+    height: auto;
+  }
+}
+
+/* WHAT WE DO */
+.what {
+  background-color: var(--color-background1);
+  color: var(--color-font2);
+}
+
+.what-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 50px 0;
+}
+
+.what-text {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.what-icons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.icon-container {
+  max-width: 200px;
+  flex-basis: 100px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.icon-text {
+  font-size: 1.2rem;
+}
+
+@media (min-width: 768px) {
+  .what-icons {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .icon-container {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* GALLERY */
+.gallery-wrapper {
+  display: grid;
+  grid-template-rows: repeat(4, 200px) 80px repeat(4, 200px);
+  grid-template-columns: 100%;
+  gap: 10px;
+  padding: 50px 0;
+}
+
+.photo1 {
+  background-image: url("images/simon-english-48nerZQCHgo-unsplash.jpg");
+}
+
+.photo2 {
+  background-image: url("images/james-wheeler-ZOA-cqKuJAA-unsplash.jpg");
+}
+
+.photo3 {
+  background-image: url("images/daniel-tseng-73lmMKhi2U8-unsplash.jpg");
+}
+
+.photo4 {
+  background-image: url("images/holly-mandarich-UVyOfX3v0Ls-unsplash.jpg");
+}
+
+.photo5 {
+  background-image: url("images/patrick-szylar-45bM3XGqnDE-unsplash.jpg");
+}
+
+.photo6 {
+  background-image: url("images/chung-yee-tsang-wqxCKM0R6R8-unsplash.jpg");
+}
+
+.photo7 {
+  background-image: url("images/julian-bialowas-ilkTnuMunP8-unsplash.jpg");
+}
+
+.photo8 {
+  background-image: url("images/matej-drha-rbDzMcJsBkY-unsplash.jpg");
+}
+
+.gallery-item {
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-radius: 5px;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover {
+  transform: scale(1.05);
+}
+
+.gallery-text {
+  background-color: var(--color-background4);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .gallery-wrapper {
+    grid-template-rows: repeat(3, 200px);
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* WHERE DO YOU WANT TO GO */
+.where {
+  background-color: var(--color-background2);
+  color: var(--color-font2);
+}
+
+.where-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  padding: 80px 0;
+}
+
+.where-text-button {
+  flex-basis: 200px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.where-text {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.btn {
+  font-weight: 600;
+  border: transparent;
+  border-radius: 4px;
+  padding: 8px 12px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--color-hover);
+  transform: scale(1.05);
+}
+
+@media (min-width: 768px) {
+  .where-wrapper {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .where-title {
+    flex: 1;
+  }
+
+  .where-text-button {
+    flex: 2;
+  }
+}
+
+/* REVIEWS */
+.reviews-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  padding: 50px 0;
+}
+
+.reviews-container {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.reviews-intro,
+.reviews-review {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.reviews-image {
+  height: 100px;
+  width: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .reviews-container {
+    flex-direction: row;
+  }
+
+  .reviews-review {
+    justify-content: space-between;
+    flex: 1;
+  }
+}
+
+/* IMAGES */
+.image1 {
+  background-image: url("images/alexey-fedenkov-BaCZYH9RLmQ-unsplash.jpg");
+}
+
+.image2 {
+  background-image: url("images/omer-salom-LoijtQXXNhs-unsplash.jpg");
+}
+
+.image3 {
+  background-image: url("images/vincentiu-solomon-7MH4ped6_Mo-unsplash.jpg");
+}
+
+.image4 {
+  background-image: url("images/daniel-tseng-73lmMKhi2U8-unsplash.jpg");
+}
+
+.images-item {
+  height: 300px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+.images-container {
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  grid-template-columns: 100%;
+}
+
+@media (min-width: 768px) {
+  .images-container {
+    display: grid;
+    grid-template-rows: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* FOOTER */
+.footer {
+  background-color: var(--color-background3);
+  color: var(--color-font2);
+  text-align: center;
+  padding-top: 18px;
+  padding-bottom: 30px;
+}
+
+.footer-link {
+  color: var(--color-link);
+  display: inline-block;
+  padding: 12px 16px;
+}
+
+.footer-link h6:hover {
+  color: var(--color-hover);
+  cursor: pointer;
+}
